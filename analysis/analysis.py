@@ -53,7 +53,8 @@ def chart_testing(t, r, slope, intercept):
         ax.scatter(row.tests_per_1k, row.cases_per_1k, s=90, color=CYAN, zorder=3)
         ax.annotate(f"{name}\n{row.tests_per_1k:,.0f} tests, {row.cases_per_1k:,.0f} cases",
                     (row.tests_per_1k, row.cases_per_1k), (row.tests_per_1k * dx, row.cases_per_1k * (.35 if name == HOME else 1.9)),
-                    color=PAPER, fontsize=11, ha="left" if name == HOME else "right")
+                    color=PAPER, fontsize=11, ha="left" if name == HOME else "right",
+                    arrowprops=dict(arrowstyle="-", color=PAPER, lw=.8, shrinkB=6))
     ax.set_title(f"Countries that tested more found more cases (r = {r:.2f}, {len(t)} countries)", loc="left", color=PAPER, fontsize=14, pad=14)
     fig.tight_layout()
     fig.savefig(CHARTS / "tests_vs_cases.png", dpi=150)
